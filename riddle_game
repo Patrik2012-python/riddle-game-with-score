@@ -1,0 +1,81 @@
+from tkinter import *
+from tkinter import messagebox
+
+
+window = Tk()
+
+#a title for the window
+window.title('riddle')
+#window size
+window.geometry('1000x700')
+#bg color
+window.configure(bg='yellow')
+
+riddles=['Its so fragile that if you say its name, you break it. What is it?',
+         'What has one eye, but cant see?',
+         'What falls, but never needs a bandage?',
+         'I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?',
+         'the more of this there is, the less you see. What is it?',
+         'What can travel around the world while staying in a corner?',
+         'What gets wet while drying?',
+         'What has a neck but no head?',
+         'What becomes smaller every time you take a bath?',
+         'What has a head and a tail but no body?',
+         'I have many keys but cant open a single lock. What am I?',
+         'What word is spelled wrongly in every dictionary?',
+         'It belongs to you, but everyone else uses it more than you do. What is it?',
+         'What is always in front of you but cant be seen?',
+         'What has to be broken before you can use it?']
+
+answers=['Silence','Needle','Rain','Map','Darkness','Stamp','Towel','Bottle','Soap','Coin','Piano','Wrongly','Name','Future','Egg']
+
+i=0
+
+points= 0
+current_riddle= riddles[i]
+def check_answer():
+    global points
+    global i
+    global riddles
+    global answers
+    user_guess=answer_riddle.get()
+    correct_answer= answers[i]
+    if user_guess == correct_answer:
+        messagebox.showinfo('Correct','You got the riddle correct')
+        points+=1
+        points_label.configure(text= 'Score: '+str(points))
+        
+        
+
+    else:
+        messagebox.showinfo('Incorrect','You guessed it wrong')
+    choose_riddle()
+
+def choose_riddle():
+    global i
+    global current_riddle
+    i=i+1
+    current_riddle= riddles[i]
+    riddle_question.config(text=current_riddle)
+    answer_riddle.delete(0,END)
+
+points_label= Label(window,text=points,font=('Ariel',15,'bold'))
+points_label.place(x=600,y=20)
+
+
+heading = Label(window,text='Riddle game',font=('Ariel',30,'bold'))
+heading.place(x=220,y=20)
+
+riddle_question= Label(window,text=current_riddle,font=('Ariel',15,'bold'))
+riddle_question.place(x=10,y=250)
+
+answer_riddle= Entry(window,text='',font=('Ariel',20,'bold'))
+answer_riddle.place(x=150,y=400)
+
+submit_button= Button(window,text='Submit',font=('Ariel',20,'bold'),command= check_answer)
+submit_button.place(x=250,y=550)
+
+
+
+
+window.mainloop()
